@@ -1,49 +1,68 @@
 <?php 
-    session_start();
-    unset($_SESSION['erro_nome']);
-    unset($_SESSION['erro_senha']);
 
-    if(isset($_POST['send'])){
-        $nome = trim($_POST['nome'] ?? '');
-        $senha = $_POST['senha'] ?? '';
-        $campo = "";
+session_start();
+class EmailInvalidException extends Exception{}
+class PasswordInvalidException extends Exception{}
 
-        try{
-            $campo = "nome";    
+if(isset($_POST['send'])){
 
-            if(empty($nome)){
-                throw new Exception("Nome vazio!",1);
-            }elseif(mb_strlen($nome) < 5){
-                throw new Exception("Nome precisa ter no minimo 5 caracteres!",2);
-            }elseif(mb_strlen($nome) > 20){
-                throw new Exception("Nome não pode ter mais de 20 caracters! Ao momento ele tem ".mb_strlen($nome)." caracteres.",3);
-            }
+$user_email = trim($_SPOST['email'] ?? '');
+$user_password = $_SPOST['senha'] ?? '';
 
-            $campo = "senha";
-            
-            if(empty($senha)){
-                throw new Exception("Senha vazia!",4);
-            }elseif(mb_strlen($senha) < 6){
-                throw new Exception("Senha precisa ter no minimo 6 caracteres!",5);
-            }elseif(mb_strlen($senha) > 20){
-                throw new Exception("Senha não pode ter mais de 20 caracteres! Ao momento ele tem ".mb_strlen($senha)." caracteres.",6);
-            }
+$start_email = "teste@gmail.com";
+$start_email = "teste123.";
 
-            header("location: home.php");
-            exit();
+class Form {
 
-        }catch(Exception $erro){
-            if($campo == "nome"){
-                $_SESSION['erro_nome'] = $erro -> getMessage();
-            }elseif($campo == "senha"){
-                $_SESSION['erro_senha'] = $erro -> getMessage();
-            }
-            header("location: index.php");
-            exit();
+    public function ValidaEmail($email){
+        if(empty($email)){
+            throw new EmailInvalidException("Email Vazio!");
+        }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL)){
+            throw new EmailInvalidException("Email não é valido");
         }
-
-    }else{
-        header("location: index.php");
-        exit();
     }
-?>
+
+    public function ValidarSenha($password){
+        if(empty($senha)){
+            throw new PasswordInvalidException("Senha vazia!");
+        }elseif(strlen($senha) < 8){
+            throw new PasswordInvalidException("Senha precisa conter mais de 7 caracteres!");
+        }elseif(!preg_match('/[!@#$%^&*()\-_=+\[\]{};:,.<>?\/\\\\|~`]/', $senha)){
+            throw new PasswordInvalidException("A senha precisa conter pelo menos um caractere especial!");
+        }
+    }
+
+
+
+class Login {
+
+    private string $email;
+    private string $password;
+
+    public function EntrarLogin($Login_email, $Login_password){
+        $validate = new Form();
+        $validate->ValidaEmail($Login_email);
+        $validate->ValidarSenha($Login_password);
+
+
+    }
+}
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+

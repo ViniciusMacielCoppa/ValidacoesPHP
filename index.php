@@ -12,7 +12,7 @@ session_start();
 <body>
 
 <form action="validacao.php" method="POST">
-    <input type="text" name="nome">
+    <input type="text" name="email">
     <?php 
         if(isset($_SESSION['erro_nome'])){
             echo $_SESSION['erro_nome'];
