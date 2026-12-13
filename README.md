@@ -18,3 +18,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 - [ ] Criação de Session com informações do usuário
 - [x] Implementação de mensagens de erro(para o usuario) após validação
 - [x] Direcionamento de página após os dados estarem certo
+
+## Maquina do tempo
+
+13/12/2026 - reajustado codigo utiliando classe e instanciando. Utilização de tratamento de exceções e Session para armazenar informações do usuario e passar para outras páginas. Codigo ainda ta meiuo feio mas vou entender melhor ele e melhorar.
