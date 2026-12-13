@@ -14,7 +14,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 - VS Code
 
 ## Checagem de progresso
-- [ ] Validação de dados
+- [x] Validação de dados
 - [ ] Criação de Session com informações do usuário
-- [ ] Implementação de mensagens de erro(para o usuario) após validação
-- [ ] Direcionamento de página após os dados estarem certo
+- [x] Implementação de mensagens de erro(para o usuario) após validação
+- [x] Direcionamento de página após os dados estarem certo

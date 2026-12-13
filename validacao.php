@@ -6,24 +6,21 @@ class PasswordInvalidException extends Exception{}
 
 if(isset($_POST['send'])){
 
-    $user_email = trim($_SPOST['email'] ?? '');
-    $user_password = $_SPOST['senha'] ?? '';
+    $user_email = trim($_POST['email'] ?? '');
+    $user_password = $_POST['senha'] ?? '';
+    $user_role = $_POST['status'];
 
     $start_email = "teste@gmail.com";
-    $start_email = "teste123.";
+    $start_password = "teste123.";
 
-    class Form {
+    class Validacao {
 
-        public function ValidaEmail($email){
+        public function ValidaTudo($email, $senha){
             if(empty($email)){
                 throw new EmailInvalidException("Email Vazio!");
             }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL)){
                 throw new EmailInvalidException("Email não é valido");
-            }
-        }
-
-        public function ValidarSenha($password){
-            if(empty($senha)){
+            }elseif(empty($senha)){
                 throw new PasswordInvalidException("Senha vazia!");
             }elseif(strlen($senha) < 8){
                 throw new PasswordInvalidException("Senha precisa conter mais de 7 caracteres!");
@@ -33,21 +30,49 @@ if(isset($_POST['send'])){
         }
     }
 
-
-    class Login {
-
-        private string $email;
-        private string $password;
-
-        public function EntrarLogin($Login_email, $Login_password){
-            $validate = new Form();
-            $validate->ValidaEmail($Login_email);
-            $validate->ValidarSenha($Login_password);
-
-
+    class Redir {
+        public function Redirecionamento($status){
+            if($status == 'Ceo' || $status == 'Staff'){
+                header("location: home.php");
+                exit();
+            }
+            header("location: teste.php");
+                exit();
         }
     }
 
+    class Login {
+        public function Logar($email, $senha, $user_role, $start_email, $start_password) {
+            $validacao = new Validacao();
+            $validacao->ValidaTudo($email, $senha);
+
+            if($start_email != $email OR $start_password != $senha){
+                throw new Exception("Email ou Senha não coincidem!");
+            }
+
+            $_SESSION['usuario'] = [
+                'autenticado' => true,
+                'email' => $email,
+                'status' => $user_role
+            ];
+
+            $redir = new Redir();
+            $redir->Redirecionamento($user_role);
+        }
+
+    }
+
+    try{
+        $logar = new Login();
+        $logar->Logar($user_email, $user_password, $user_role, $start_email, $start_password);
+    
+    }catch(EmailInvalidException $erro){
+        echo $erro->getMessage();
+    }catch(PasswordInvalidException $erro){
+        echo $erro->getMessage();
+    }catch(Exception $erro){
+        echo $erro->getMessage();
+    }
 }
 
 
