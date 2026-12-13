@@ -5,4 +5,10 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 
 ## Ideia desse "projeto"
 
->Minha ideia é utilizar esse projeto para aprendizagem, utilizando formulario e pegando os valores e validando eles. Em breve pretendo vincular a um banco de dados, puxando informações para poder fazer login e validar os dados enviados e comparar se de fato os dados batem com oque está no banco de dados.
+>Minha ideia é utilizar esse projeto para aprendizagem, utilizando formulario e pegando os valores e validando eles. Em breve pretendo vincular a um banco de dados, puxando informações para poder fazer login e validar os dados enviados e comparar se de fato os dados batem com oque está no banco de dados. Como dito anteriormente, se tratando de um projeto para aprendizagem, ele serve como uma linha do tempo, analisando minha evolução com a linguagem PHP.
+
+## Tecnologias utilizadas
+
+- PHP
+- XAMPP
+- VS Code
