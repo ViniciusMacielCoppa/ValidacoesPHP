@@ -21,7 +21,6 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 - [x] Direcionamento de página após os dados estarem certo
 - [ ] Estilização basica de páginas
 - [ ] Criação do DB e integrando no sistema
-### Em breve
 - [ ] Criação de CRUD
 
 ## Maquina do tempo
