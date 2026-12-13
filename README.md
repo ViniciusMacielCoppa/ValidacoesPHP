@@ -21,4 +21,6 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 
 ## Maquina do tempo
 
+12/12/2026 - Inicializado reajuste de codigo utilizando classe e instanciando.
+
 13/12/2026 - reajustado codigo utiliando classe e instanciando. Utilização de tratamento de exceções e Session para armazenar informações do usuario e passar para outras páginas. Codigo ainda ta meiuo feio mas vou entender melhor ele e melhorar.
