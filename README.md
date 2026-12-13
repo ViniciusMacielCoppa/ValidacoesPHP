@@ -17,7 +17,12 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 - [x] Validação de dados
 - [ ] Criação de Session com informações do usuário
 - [x] Implementação de mensagens de erro(para o usuario) após validação
+- [ ] Mostrando mensagem de erro na páginade login
 - [x] Direcionamento de página após os dados estarem certo
+- [ ] Estilização basica de páginas
+- [ ] Criação do DB e integrando no sistema
+### Em breve
+- [ ] Criação de CRUD
 
 ## Maquina do tempo
 
