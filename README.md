@@ -29,5 +29,11 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 
 13/12/2026 - reajustado codigo utiliando classe e instanciando. Utilização de tratamento de exceções e Session para armazenar informações do usuario e passar para outras páginas. Codigo ainda ta meiuo feio mas vou entender melhor ele e melhorar.
 
-17/12/2026 - Criado nova Branch para melhoria no código da validação. desde o dia 14/12 estudando sobre classes e instanciamentos, tive uma certa melhora na codificação e entendimento. Estou codificando no site MyCompiler, em seguida link do meu perfil
+17/12/2026 - Criado nova Branch para melhoria no código da validação. desde o dia 14/12 estudando sobre classes e instanciamentos, tive uma certa melhora na codificação e entendimento.
+
+
+
+
+### Perfil MyCompiler
+Estou codificando no site MyCompiler, testando códigos e botando em prática o que estudo.
 > https://www.mycompiler.io/my-programs
