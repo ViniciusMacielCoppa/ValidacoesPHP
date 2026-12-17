@@ -22,7 +22,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 - [ ] Estilização basica de páginas
 - [ ] Criação do DB e integrando no sistema
 - [ ] Criação de CRUD
-- [ ] Separar classes conforme sues objetos em pastas e arquivos diferentes
+- [ ] Separar classes conforme seus objetos em pastas e arquivos diferentes
 
 ## Maquina do tempo
 
