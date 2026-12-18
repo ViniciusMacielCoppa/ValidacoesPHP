@@ -12,9 +12,9 @@ session_start();
 <body>
 
 <form action="validacao.php" method="POST">
-    <input type="text" name="email">
+    <input type="text" name="email" autocomplete="new-password">
     <br>
-    <input type="password" name="senha">
+    <input type="password" name="senha" autocomplete="new-password">
     <br>
     <select name="status">
         <option value="Ceo">CEO</option>

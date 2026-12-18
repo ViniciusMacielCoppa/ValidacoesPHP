@@ -4,15 +4,18 @@ session_start();
 
 if(isset($_POST['send'])){
 
+
     $user_email = trim($_POST['email'] ?? '');
     $user_password = $_POST['senha'] ?? '';
     $user_role = $_POST['status'];
 
     $start_email = "teste@gmail.com";
-    $start_password = "teste123.";
+    $start_password = password_hash("teste123.", PASSWORD_DEFAULT);
 
 
+    // Essa classe valida o email e senha, se tudo estiver no padrão sugerido, retorna true
     class Validacao {
+
         public function ValidaEmail(string $email): bool {
             if(empty(trim($email))){
                 throw new Exception("Email vazio!");
@@ -34,14 +37,19 @@ if(isset($_POST['send'])){
         }
     }
 
+
+    // Essa classe é responsavel por criar a session com info do usuario, e nela é instanciado a classe Validacao
+    // e passado os parametros senha e email para validar. Após validar e retornar true, o codigo continua e seguidamente ele verifica
+    // se o email e senhas coincidem, se sim, ele instancia o redirecionamento.
     class Login {
+
 
         public function Logar(string $email, string $senha, string $status, string $email_padrao, string $senha_padrao): void{
             $validar = new Validacao();
             $validar->ValidaEmail($email);
             $validar->ValidaSenha($senha);
 
-            if($email != $email_padrao || $senha != $senha_padrao){
+            if($email != $email_padrao || !password_verify($senha, $senha_padrao)){
                 throw new Exception("Email ou Senha não coincidem!");
             }
 
@@ -54,10 +62,13 @@ if(isset($_POST['send'])){
             $redir = new Redirecionamento();
             $redir->Header($status);
         }
-
     }
 
+
+    // Após validado, criado session e chamar o metodo Header, ele pega o parametro do status do usuario e redireciona para
+    // a pagina de cada cargo
     class Redirecionamento {
+
         public function Header(string $status): void {
             if($status == 'Ceo' || $status == 'Staff'){
                 header("location: home.php");

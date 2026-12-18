@@ -5,7 +5,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 
 ## Ideia desse "projeto"
 
->Minha ideia é utilizar esse projeto para aprendizagem, utilizando formulario e pegando os valores e validando eles. Em breve pretendo vincular a um banco de dados, puxando informações para poder fazer login e validar os dados enviados e comparar se de fato os dados batem com oque está no banco de dados. Como dito anteriormente, se tratando de um projeto para aprendizagem, ele serve como uma linha do tempo, analisando minha evolução com a linguagem PHP.
+>Minha ideia é utilizar esse projeto para aprendizagem, utilizando formulario e pegando os valores e validando eles. Em breve pretendo vincular a um banco de dados, puxando informações para poder fazer login e validar os dados enviados e comparar se de fato os dados batem com oque está no banco de dados. Pretendo fazer um CRUD bem simples mas funcional, pois atualmente(17/12/2026) o login com email e senha consta valores padrões, e um select de cargo, sendo apenas para ilustração, validação de dados e praticar o redirecionamente de usuarios no sistema. Como dito anteriormente, se tratando de um projeto para aprendizagem, ele serve como uma linha do tempo, analisando minha evolução com a linguagem PHP.
 
 ## Tecnologias utilizadas
 
@@ -22,7 +22,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 - [ ] Estilização basica de páginas
 - [ ] Criação do DB e integrando no sistema
 - [ ] Criação de CRUD
-- [ ] Separar classes conforme seus objetos em pastas e arquivos diferentes
+- [ ] Separar classes em pastas e arquivos diferentes e instanciar em outros arquivos quando necessário
 
 ## Maquina do tempo
 
@@ -30,7 +30,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 
 13/12/2026 - reajustado codigo utiliando classe e instanciando. Utilização de tratamento de exceções e Session para armazenar informações do usuario e passar para outras páginas. Codigo ainda ta meiuo feio mas vou entender melhor ele e melhorar.
 
-17/12/2026 - Criado nova Branch para melhoria no código da validação. desde o dia 14/12 estudando sobre classes e instanciamentos, tive uma certa melhora na codificação e entendimento.
+17/12/2026 - Criado nova Branch para melhoria no código da validação. desde o dia 14/12 estudando sobre classes e instanciamentos, tive uma certa melhora na codificação e entendimento. Fiz ajuste na senha, utilizando o hash, coisa basica que faz diferença quando o sistema vai ao ar. Em breve vou criar sessions de erro, informando qual o erro, sendo no email ou senha, e passando essa menssagem de erro pra tela de login.
 
 
 
