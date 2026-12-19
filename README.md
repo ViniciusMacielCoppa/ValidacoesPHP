@@ -32,7 +32,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 
 17/12/2026 - Criado nova Branch para melhoria no código da validação. desde o dia 14/12 estudando sobre classes e instanciamentos, tive uma certa melhora na codificação e entendimento. Fiz ajuste na senha, utilizando o hash, coisa basica que faz diferença quando o sistema vai ao ar. Em breve vou criar sessions de erro, informando qual o erro, sendo no email ou senha, e passando essa menssagem de erro pra tela de login.
 
-19/12/2026 - Ajustado codigo onde é passar o objeto de ValidacaoDados como parametro para poder chamar os metodos de validar email e senha. Antes era feito o instanciamento da classe ValidacaoDados dentro da classe de Login. Agora ela é instanciada fora e passado objeto criado dela como parametro.
+19/12/2026 - Reajustado codigo onde é passar o objeto de ValidacaoDados como parametro para poder chamar os metodos de validar email e senha. Antes era feito o instanciamento da classe ValidacaoDados dentro da classe de Login. Agora ela é instanciada fora e passado objeto criado dela como parametro.
 
 
 ### Perfil MyCompiler
