@@ -12,9 +12,8 @@ if(isset($_POST['send'])){
     $start_email = "teste@gmail.com";
     $start_password = password_hash("teste123.", PASSWORD_DEFAULT);
 
-
     // Essa classe valida o email e senha, se tudo estiver no padrão sugerido, retorna true
-    class Validacao {
+    class ValidacaoDados {
 
         public function ValidaEmail(string $email): bool {
             if(empty(trim($email))){
@@ -37,17 +36,14 @@ if(isset($_POST['send'])){
         }
     }
 
-
     // Essa classe é responsavel por criar a session com info do usuario, e nela é instanciado a classe Validacao
     // e passado os parametros senha e email para validar. Após validar e retornar true, o codigo continua e seguidamente ele verifica
     // se o email e senhas coincidem, se sim, ele instancia o redirecionamento.
     class Login {
 
-
-        public function Logar(string $email, string $senha, string $status, string $email_padrao, string $senha_padrao): void{
-            $validar = new Validacao();
-            $validar->ValidaEmail($email);
-            $validar->ValidaSenha($senha);
+        public function Logar(string $email, string $senha, string $status, string $email_padrao, string $senha_padrao, ValidacaoDados $validacao): void{
+            $validacao->ValidaEmail($email);
+            $validacao->ValidaSenha($senha);
 
             if($email != $email_padrao || !password_verify($senha, $senha_padrao)){
                 throw new Exception("Email ou Senha não coincidem!");
@@ -64,13 +60,12 @@ if(isset($_POST['send'])){
         }
     }
 
-
     // Após validado, criado session e chamar o metodo Header, ele pega o parametro do status do usuario e redireciona para
     // a pagina de cada cargo
     class Redirecionamento {
 
         public function Header(string $status): void {
-            if($status == 'Ceo' || $status == 'Staff'){
+            if($status == 'Administrador'){
                 header("location: home.php");
                 exit();
             }
@@ -80,23 +75,10 @@ if(isset($_POST['send'])){
     }
 
     try{
+        $validacao = new ValidacaoDados();
         $logar = new Login();
-        $logar->Logar($user_email, $user_password, $user_role, $start_email, $start_password);
+        $logar->Logar($user_email, $user_password, $user_role, $start_email, $start_password, $validacao);
     }catch(Exception $e){
         echo $e->getMessage();
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -17,9 +17,8 @@ session_start();
     <input type="password" name="senha" autocomplete="new-password">
     <br>
     <select name="status">
-        <option value="Ceo">CEO</option>
-        <option value="Jornalista" selected>JORNALISTA</option>
-        <option value="Staff">STAFF</option>
+        <option value="Funcionario">Funcionario</option>
+        <option value="Administrador" selected>Administrador</option>
     </select>
     <br>
     <button type="submit" name="send">Entrar</button>
