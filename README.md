@@ -37,4 +37,4 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 
 ### Perfil MyCompiler
 Estou codificando no site MyCompiler, testando códigos e botando em prática o que estudo.
-> https://www.mycompiler.io/my-programs
+> <a href="https://www.mycompiler.io/my-programs" target="_blank">Perfil - MyCompiler</a>
