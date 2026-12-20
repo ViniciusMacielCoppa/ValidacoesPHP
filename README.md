@@ -20,7 +20,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 - [ ] Mostrando mensagem de erro na páginade login
 - [x] Direcionamento de página após os dados estarem certo
 - [ ] Estilização basica de páginas
-- [ ] Criação do DB e integrando no sistema
+- [x] Criação do DB e integrando no sistema
 - [ ] Criação de CRUD
 - [ ] Separar classes em pastas e arquivos diferentes e instanciar em outros arquivos quando necessário
 
