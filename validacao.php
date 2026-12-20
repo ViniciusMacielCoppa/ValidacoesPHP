@@ -1,5 +1,9 @@
 <?php 
 
+require_once 'conexao.php';
+$banco = new Conexao();
+$conexao = $banco->getConexao();
+
 session_start();
 
 if(isset($_POST['send'])){
