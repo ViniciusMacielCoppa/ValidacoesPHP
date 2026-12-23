@@ -22,7 +22,7 @@ if(isset($_POST['send'])){
     // Essa classe valida o email e senha, se tudo estiver no padrão sugerido, retorna true
     class ValidacaoDados {
 
-        public function ValidaEmail(string $email): bool {
+        public function ValidaEmail(string $email): void {
             if(empty(trim($email))){
                 error_log("Ocorreu um erro: email vazio" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
                 throw new ErroEmail("Email vazio!");
@@ -30,10 +30,9 @@ if(isset($_POST['send'])){
                 error_log("Ocorreu um erro: email não é valido" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
                 throw new ErroEmail("Email não é valido.");
             }
-            return true;
         }
 
-        public function ValidaSenha(string $senha): bool {
+        public function ValidaSenha(string $senha): void {
             if(empty($senha)){
                 error_log("Ocorreu um erro: senha vazia" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
                 throw new ErroSenha("Senha vazia!",2);
@@ -44,7 +43,6 @@ if(isset($_POST['send'])){
                 error_log("Ocorreu um erro: A senha precisa conter pelo menos um caractere especial" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
                 throw new ErroSenha("A senha precisa conter pelo menos um caractere especial!");
             }
-            return true;
         }
     }
 
