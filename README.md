@@ -16,7 +16,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 ## Checagem de progresso
 - [x] Validação de dados
 - [x] Criação de Session com informações do usuário
-- [x] Implementação de mensagens de erro(para o usuario) após validação
+- [x] Implementação de mensagens de erro após validação
 - [x] Mostrando mensagem de erro na páginade login
 - [x] Direcionamento de página após os dados estarem certo
 - [ ] Estilização basica de páginas
