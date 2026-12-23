@@ -15,25 +15,34 @@ if(isset($_POST['send'])){
     $start_email = "teste@gmail.com";
     $start_password = password_hash("teste123.", PASSWORD_DEFAULT);
 
+    class ErroEmail extends Exception{};
+    class ErroSenha extends Exception{};
+    class ErroLogin extends Exception{};
+
     // Essa classe valida o email e senha, se tudo estiver no padrão sugerido, retorna true
     class ValidacaoDados {
 
         public function ValidaEmail(string $email): bool {
             if(empty(trim($email))){
-                throw new Exception("Email vazio!",1);
+                error_log("Ocorreu um erro: email vazio" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
+                throw new ErroEmail("Email vazio!");
             }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL)){
-                throw new Exception("Email não é valido.",1);
+                error_log("Ocorreu um erro: email não é valido" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
+                throw new ErroEmail("Email não é valido.");
             }
             return true;
         }
 
         public function ValidaSenha(string $senha): bool {
             if(empty($senha)){
-                throw new Exception("Senha vazia!",2);
+                error_log("Ocorreu um erro: senha vazia" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
+                throw new ErroSenha("Senha vazia!",2);
             }elseif(strlen($senha) < 8){
-                throw new Exception("Senha precisa conter mais de 7 caracteres!",2);
+                error_log("Ocorreu um erro: Senha precisa conter mais de 7 caracteres" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
+                throw new ErroSenha("Senha precisa conter mais de 7 caracteres!");
             }elseif(!preg_match('/[!@#$%^&*()\-_=+\[\]{};:,.<>?\/\\\\|~`]/', $senha)){
-                throw new Exception("A senha precisa conter pelo menos um caractere especial!",2);
+                error_log("Ocorreu um erro: A senha precisa conter pelo menos um caractere especial" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
+                throw new ErroSenha("A senha precisa conter pelo menos um caractere especial!");
             }
             return true;
         }
@@ -49,7 +58,8 @@ if(isset($_POST['send'])){
             $validacao->ValidaSenha($senha);
 
             if($email != $email_padrao || !password_verify($senha, $senha_padrao)){
-                throw new Exception("Email ou Senha não coincidem!",3);
+                error_log("Ocorreu um erro: Email ou Senha não coincidem" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
+                throw new ErroLogin("Email ou Senha não coincidem!");
             }
 
             $_SESSION['usuario'] = [
@@ -84,17 +94,14 @@ if(isset($_POST['send'])){
 
         $logar->Logar($user_email, $user_password, $user_role, $start_email, $start_password, $validacao);
 
-    }catch(Exception $e){
-
-        // Compara os códigos e cria a session referente ao erro para poder mostrar no index
-        if($e->getCode()==1){
-            $_SESSION['erro email'] = $e->getMessage();
-        }elseif($e->getCode()==2){        
-            $_SESSION['erro senha'] = $e->getMessage();
-        }elseif($e->getCode() == 3){
-            $_SESSION['erro dados'] = $e->getMessage();
-        }
-        header('location: index.php');
-        exit();
+    }catch(ErroEmail $e){
+        $_SESSION['erro email'] = $e->getMessage();
+    }catch(ErroSenha $e){
+        $_SESSION['erro senha'] = $e->getMessage();
+    }catch(ErroLogin $e){
+        $_SESSION['erro dados'] = $e->getMessage();
     }
+
+    header('location: index.php');
+    exit();
 }

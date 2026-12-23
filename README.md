@@ -34,7 +34,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 
 19/12/2026 - Reajustado codigo onde é passado o objeto de ValidacaoDados como parametro para poder chamar os metodos de validar email e senha. Antes era feito o instanciamento da classe ValidacaoDados dentro da classe de Login. Agora ela é instanciada fora e passado objeto criado dela como parametro.
 
-22/12/2026 - Criado sessions onde mostra mensagem de erro na tela de login. Usando o codigo do Exception, onde 1 seria erro no email, 2 erro na senha e 3 erro onde senha e email digitados não são iguais ao que o sistema identifica.
+22/12/2026 - Criado sessions onde mostra mensagem de erro na tela de login. Inicialmente foi utilizado getCode do Exception para marcar os tipos erros, onde 1 seria erro no email, 2 erro na senha e 3 erro onde senha e email digitados não são iguais ao que o sistema identifica. Após, foi criado a classe email, senha e erroLogin, onde herdam as funcionalidades de Exception. Criado também o log, onde uma mensagem é adicionada no arquivo de "meus_logs" para que eu possa testar os codigos e ali mostrar onde deu problema ou onde deu problema.
 
 ### Perfil MyCompiler
 Estou codificando no site MyCompiler, testando códigos e botando em prática o que estudo.
