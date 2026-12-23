@@ -81,7 +81,7 @@ if(isset($_POST['send'])){
                 exit();
             }
             header("location: teste.php");
-                exit();
+            exit();
         }
     }
 
