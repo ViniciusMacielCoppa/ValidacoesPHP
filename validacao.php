@@ -1,13 +1,12 @@
 <?php 
 
+session_start();
+
 require_once 'conexao.php';
 $banco = new Conexao();
 $conexao = $banco->getConexao();
 
-session_start();
-
 if(isset($_POST['send'])){
-
 
     $user_email = trim($_POST['email'] ?? '');
     $user_password = $_POST['senha'] ?? '';
@@ -21,20 +20,20 @@ if(isset($_POST['send'])){
 
         public function ValidaEmail(string $email): bool {
             if(empty(trim($email))){
-                throw new Exception("Email vazio!");
+                throw new Exception("Email vazio!",1);
             }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL)){
-                throw new Exception("Email não é valido.");
+                throw new Exception("Email não é valido.",1);
             }
             return true;
         }
 
         public function ValidaSenha(string $senha): bool {
             if(empty($senha)){
-                throw new Exception("Senha vazia!");
+                throw new Exception("Senha vazia!",2);
             }elseif(strlen($senha) < 8){
-                throw new Exception("Senha precisa conter mais de 7 caracteres!");
+                throw new Exception("Senha precisa conter mais de 7 caracteres!",2);
             }elseif(!preg_match('/[!@#$%^&*()\-_=+\[\]{};:,.<>?\/\\\\|~`]/', $senha)){
-                throw new Exception("A senha precisa conter pelo menos um caractere especial!");
+                throw new Exception("A senha precisa conter pelo menos um caractere especial!",2);
             }
             return true;
         }
@@ -50,7 +49,7 @@ if(isset($_POST['send'])){
             $validacao->ValidaSenha($senha);
 
             if($email != $email_padrao || !password_verify($senha, $senha_padrao)){
-                throw new Exception("Email ou Senha não coincidem!");
+                throw new Exception("Email ou Senha não coincidem!",3);
             }
 
             $_SESSION['usuario'] = [
@@ -79,10 +78,23 @@ if(isset($_POST['send'])){
     }
 
     try{
+
         $validacao = new ValidacaoDados();
         $logar = new Login();
+
         $logar->Logar($user_email, $user_password, $user_role, $start_email, $start_password, $validacao);
+
     }catch(Exception $e){
-        echo $e->getMessage();
+
+        // Compara os códigos e cria a session referente ao erro para poder mostrar no index
+        if($e->getCode()==1){
+            $_SESSION['erro email'] = $e->getMessage();
+        }elseif($e->getCode()==2){        
+            $_SESSION['erro senha'] = $e->getMessage();
+        }elseif($e->getCode() == 3){
+            $_SESSION['erro dados'] = $e->getMessage();
+        }
+        header('location: index.php');
+        exit();
     }
 }

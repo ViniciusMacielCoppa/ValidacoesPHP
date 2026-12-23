@@ -17,7 +17,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 - [x] Validação de dados
 - [x] Criação de Session com informações do usuário
 - [x] Implementação de mensagens de erro(para o usuario) após validação
-- [ ] Mostrando mensagem de erro na páginade login
+- [x] Mostrando mensagem de erro na páginade login
 - [x] Direcionamento de página após os dados estarem certo
 - [ ] Estilização basica de páginas
 - [x] Criação do DB e integrando no sistema
@@ -34,6 +34,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 
 19/12/2026 - Reajustado codigo onde é passado o objeto de ValidacaoDados como parametro para poder chamar os metodos de validar email e senha. Antes era feito o instanciamento da classe ValidacaoDados dentro da classe de Login. Agora ela é instanciada fora e passado objeto criado dela como parametro.
 
+22/12/2026 - Criado sessions onde mostra mensagem de erro na tela de login. Usando o codigo do Exception, onde 1 seria erro no email, 2 erro na senha e 3 erro onde senha e email digitados não são iguais ao que o sistema identifica.
 
 ### Perfil MyCompiler
 Estou codificando no site MyCompiler, testando códigos e botando em prática o que estudo.
