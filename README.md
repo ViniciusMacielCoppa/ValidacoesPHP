@@ -28,7 +28,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 
 12/12/2026 - Inicializado reajuste de codigo utilizando classe e instanciando.
 
-13/12/2026 - Reajustado codigo utiliando classe e instanciando. Utilização de tratamento de exceções e Session para armazenar informações do usuario e passar para outras páginas. Codigo ainda ta meiuo feio mas vou entender melhor ele e melhorar.
+13/12/2026 - Reajustado codigo utiliando classe e instanciando. Utilização de tratamento de exceções e Session para armazenar informações do usuario e passar para outras páginas. Codigo ainda ta meio feio mas vou entender melhor ele e melhorar.
 
 17/12/2026 - Criado nova Branch para melhoria no código da validação. desde o dia 14/12 estudando sobre classes e instanciamentos, tive uma certa melhora na codificação e entendimento. Fiz ajuste na senha, utilizando o hash, coisa basica que faz diferença quando o sistema vai ao ar. Em breve vou criar sessions de erro, informando qual o erro, sendo no email ou senha, e passando essa menssagem de erro pra tela de login.
 

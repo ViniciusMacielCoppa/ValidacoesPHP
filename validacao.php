@@ -24,23 +24,18 @@ if(isset($_POST['send'])){
 
         public function ValidaEmail(string $email): void {
             if(empty(trim($email))){
-                error_log("Ocorreu um erro: email vazio" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
                 throw new ErroEmail("Email vazio!");
             }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL)){
-                error_log("Ocorreu um erro: email não é valido" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
                 throw new ErroEmail("Email não é valido.");
             }
         }
 
         public function ValidaSenha(string $senha): void {
             if(empty($senha)){
-                error_log("Ocorreu um erro: senha vazia" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
                 throw new ErroSenha("Senha vazia!",2);
             }elseif(strlen($senha) < 8){
-                error_log("Ocorreu um erro: Senha precisa conter mais de 7 caracteres" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
                 throw new ErroSenha("Senha precisa conter mais de 7 caracteres!");
             }elseif(!preg_match('/[!@#$%^&*()\-_=+\[\]{};:,.<>?\/\\\\|~`]/', $senha)){
-                error_log("Ocorreu um erro: A senha precisa conter pelo menos um caractere especial" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
                 throw new ErroSenha("A senha precisa conter pelo menos um caractere especial!");
             }
         }
@@ -56,7 +51,6 @@ if(isset($_POST['send'])){
             $validacao->ValidaSenha($senha);
 
             if($email != $email_padrao || !password_verify($senha, $senha_padrao)){
-                error_log("Ocorreu um erro: Email ou Senha não coincidem" . PHP_EOL,3,__DIR__ . '/logs/meus_erros.log');
                 throw new ErroLogin("Email ou Senha não coincidem!");
             }
 
@@ -94,10 +88,13 @@ if(isset($_POST['send'])){
 
     }catch(ErroEmail $e){
         $_SESSION['erro email'] = $e->getMessage();
+        error_log("ERRO: validação email" . PHP_EOL,3,__DIR__ . '/logs/erros.log');
     }catch(ErroSenha $e){
         $_SESSION['erro senha'] = $e->getMessage();
+        error_log("ERRO: validação senha" . PHP_EOL,3,__DIR__ . '/logs/erros.log');
     }catch(ErroLogin $e){
         $_SESSION['erro dados'] = $e->getMessage();
+        error_log("ERRO: validação email e senha" . PHP_EOL,3,__DIR__ . '/logs/erros.log');
     }
 
     header('location: index.php');
