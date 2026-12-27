@@ -19,7 +19,7 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 - [x] Implementação de mensagens de erro após validação
 - [x] Mostrando mensagem de erro na páginade login
 - [x] Direcionamento de página após os dados estarem certo
-- [ ] Estilização basica de páginas
+- [x] Estilização basica de páginas
 - [x] Criação do DB e integrando no sistema
 - [ ] Criação de CRUD
 - [ ] Separar classes em pastas e arquivos diferentes e instanciar em outros arquivos quando necessário
@@ -35,6 +35,9 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 19/12/2026 - Reajustado codigo onde é passado o objeto de ValidacaoDados como parametro para poder chamar os metodos de validar email e senha. Antes era feito o instanciamento da classe ValidacaoDados dentro da classe de Login. Agora ela é instanciada fora e passado objeto criado dela como parametro.
 
 22/12/2026 - Criado sessions onde mostra mensagem de erro na tela de login. Inicialmente foi utilizado getCode do Exception para marcar os tipos erros, onde 1 seria erro no email, 2 erro na senha e 3 erro onde senha e email digitados não são iguais ao que o sistema identifica. Após, foi criado a classe email, senha e erroLogin, onde herdam as funcionalidades de Exception. Criado também o log, onde uma mensagem é adicionada no arquivo de "meus_logs" para que eu possa testar os codigos e ali mostrar onde deu problema ou onde deu problema.
+
+26/12/2026 - Estilizado página index (login) e em brevemente as outras páginas serão também.
+OBS: Criação do DB e integrando no sistema - foi criado DB porém ainda não foi integrado no sistema.
 
 ### Perfil MyCompiler
 Estou codificando no site MyCompiler, testando códigos e botando em prática o que estudo.
