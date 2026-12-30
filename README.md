@@ -39,6 +39,8 @@ Inicialmente a validação estava sendo feito apenas por if else e por exceçõe
 26/12/2026 - Estilizado página index (login) e em brevemente as outras páginas serão também.
 OBS: Criação do DB e integrando no sistema - foi criado DB porém ainda não foi integrado no sistema.
 
+29/12/2026 - Testando cadastro de usuarios utilizando classe e retorno do resultado Mysqli.
+
 ### Perfil MyCompiler
 Estou codificando no site MyCompiler, testando códigos e botando em prática o que estudo.
 > <a href="https://www.mycompiler.io/my-programs" target="_blank">Perfil - MyCompiler</a>
