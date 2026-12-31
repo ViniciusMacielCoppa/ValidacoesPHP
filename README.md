@@ -45,7 +45,7 @@ OBS: Criação do DB e integrando no sistema - foi criado DB porém ainda não f
 
 --------------------------------------------------------------------
 
-30/12/2026 - Usado o conceito de COMPOSIÇÃO na validação de dados
+30/12/2026 - Usado o conceito de COMPOSIÇÃO na validação de dados. Porém refiz o código e voltei como estava antes, pois entendi que a forma que eu usava ja era um tipo de composição mesmo passando o objeto de validarDados como parametro. Caso eu precise utilizar o objeto criado em outro lugar, o ideal é ja deixar instanciado.
 
 
 ### Perfil MyCompiler
