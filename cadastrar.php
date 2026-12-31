@@ -4,7 +4,6 @@ session_start();
 require_once 'conexao.php';
 $banco = new Conexao();
 $conexao = $banco->getConexao();
-
 ?>
 
 <!DOCTYPE html>
@@ -12,7 +11,7 @@ $conexao = $banco->getConexao();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>cadastrar usuario</title>
 </head>
 <body>
     
@@ -28,10 +27,7 @@ $conexao = $banco->getConexao();
     <button type="submit" name="cadastrar">cadastrar</button>
 </form>
 
-
-
 <?php 
-
 
     class validacao{
         public function ValidaNome(string $nome): void{
@@ -58,8 +54,6 @@ $conexao = $banco->getConexao();
             }
         }
     }
-
-
 
     class CadastrarUsuario{
 
@@ -95,38 +89,29 @@ $conexao = $banco->getConexao();
         }
     }
 
-
     if(isset($_POST['cadastrar'])){
         $nome = $_POST['nome'];
         $email = $_POST['email'];
         $senha = $_POST['senha'];
         $cargo = $_POST['cargo'];
 
-    try{
-        $cadastrar = new CadastrarUsuario($conexao);
-        $validar = new validacao();
+        try{
+            $cadastrar = new CadastrarUsuario($conexao);
+            $validar = new validacao();
 
-        if($cadastrar->Cadastrar($nome, $email, $senha, $cargo, $validar)){
-            echo "<script>alert('Usuário Cadastrado');</script>";
-        }else{
-            echo "<script>alert('Erro ao cadastrar');</script>";
+            if($cadastrar->Cadastrar($nome, $email, $senha, $cargo, $validar)){
+                echo "<script>alert('Usuário Cadastrado');</script>";
+            }else{
+                echo "<script>alert('Erro ao cadastrar');</script>";
+            }
+
+        }catch(Exception $e){
+            echo $e->getMessage();
         }
-
-    }catch(Exception $e){
-        echo $e->getMessage();
-    }
-
-
     }else{
         echo "<script>alert('Digite Algo!');</script>";
     }
 ?>
-
-
-
-
-
-
 
 </body>
 </html>

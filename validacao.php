@@ -70,6 +70,7 @@ class Redirecionamento {
 
     public function Header(string $status): void {
         if($status == 'Administrador'){
+            $_SESSION['usuario']['gerenciar_user'] = true;
             header("location: home.php");
             exit();
         }
