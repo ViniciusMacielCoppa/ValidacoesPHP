@@ -44,10 +44,18 @@ class ValidacaoDados {
 // e passado os parametros senha e email para validar. Após validar e retornar true, o codigo continua e seguidamente ele verifica
 // se o email e senhas coincidem, se sim, ele instancia o redirecionamento.
 class Login {
+
+    // Usando o conceito de COMPOSIÇÃO, onde é criado uma variavel que irá armazenar um objeto. Não sendo necessário passar um objeto como parametro
+    private  ValidacaoDados $validar;
+
+    public function __construct(){
+        $this->validar = new ValidacaoDados();
+    }
     
-    public function Logar(string $email, string $senha, string $status, string $email_padrao, string $senha_padrao, ValidacaoDados $validacao): void{
-        $validacao->ValidaEmail($email);
-        $validacao->ValidaSenha($senha);
+    public function Logar(string $email, string $senha, string $status, string $email_padrao, string $senha_padrao): void{
+
+        $this->validar->ValidaEmail($email);
+        $this->validar->ValidaSenha($senha);
         
         if($email != $email_padrao || !password_verify($senha, $senha_padrao)){
             throw new ErroLogin("Email ou Senha não coincidem!");
@@ -80,10 +88,9 @@ class Redirecionamento {
                 
 if(isset($_POST['send'])){
     try{
-        $validacao = new ValidacaoDados();
         $logar = new Login();
         
-        $logar->Logar($user_email, $user_password, $user_role, $start_email, $start_password, $validacao);
+        $logar->Logar($user_email, $user_password, $user_role, $start_email, $start_password);
         
     }catch(ErroEmail $e){
         $_SESSION['erro email'] = $e->getMessage();
